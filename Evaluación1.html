@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Cute</title>
+    <link rel="stylesheet" href="Evaluación1.css">
+</head>
+<body>
+
+    <header>
+        <button class="btn-menu" id="btn-menu">☰ Menú</button>
+        <div class="logo">Inicio</div>
+    </header>
+
+    <nav class="sidebar" id="sidebar">
+        <button class="btn-cerrar" id="btn-cerrar">X</button>
+        <h2>Navegación</h2>
+        <ul class="menu-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#poderes">Poderes</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main id="inicio">
+        <h1 class="titulo-principal">Bienvenido a la Central de Código</h1>
+        
+        <section class="bento-grid" id="poderes">
+            
+            <article class="tarjeta caja-grande">
+                <img src="./Kitty comida.png" alt="Foto de perfil del héroe" class="foto-perfil">
+                <h2 class="habilidad-titulo">Hola, Maybelline Raymundo</h2>
+                <p>Desarrollador web Me especializo en crear interfaces limpias, semánticas y altamente interactivas..</p>
+            </article>
+
+            <article class="tarjeta caja-alta">
+                <p class="lema">"El código limpio no es un lujo,<br>es un superpoder."</p>
+            </article>
+
+            <article class="tarjeta caja-habilidad">
+                <h3 class="habilidad-titulo">Magia en CSS</h3>
+                <p>Dominio absoluto de Flexbox, Grid y animaciones fluidas.</p>
+            </article>
+
+            <article class="tarjeta caja-habilidad">
+                <h3 class="habilidad-titulo">Lógica Implacable</h3>
+                <p>Resolución de algoritmos complejos y depuración de bugs a la velocidad de la luz.</p>
+            </article>
+
+            <article class="tarjeta caja-larga">
+                <h3 class="habilidad-titulo">Nivel de Poder General</h3>
+                <p>Progreso hacia el rango "Senior Maestro"</p>
+                <div class="barra-experiencia-fondo">
+                    <div class="barra-experiencia-progreso"></div>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <footer id="contacto">
+        <div class="footer-links">
+            <a href="#">Email de Contacto</a>
+            <a href="#">Perfil de GitHub</a>
+            <a href="#">LinkedIn</a>
+        </div>
+        <p class="copyright">&copy; 2026 Central de Héroe. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const btnMenu = document.getElementById('btn-menu');
+        const btnCerrar = document.getElementById('btn-cerrar');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        // Función para abrir el menú
+        btnMenu.addEventListener('click', () => {
+            sidebar.classList.add('activo');
+            overlay.classList.add('activo');
+        });
+
+        // Función para cerrar el menú (con el botón X o tocando el fondo)
+        const cerrarMenu = () => {
+            sidebar.classList.remove('activo');
+            overlay.classList.remove('activo');
+        };
+
+        btnCerrar.addEventListener('click', cerrarMenu);
+        overlay.addEventListener('click', cerrarMenu);
+    </script>
+</body>

@@ -1,0 +1,369 @@
+:root {
+    --color-primario: #f7f7f7; /* Naranja/Dorado */
+    --color-secundario: #3a54b3; /* Marrón oscuro */
+    --color-fondo: #6b340d3b; /* Fondo semitransparente */
+    --color-tarjeta: rgb(83, 80, 184); /* Tono arena */
+    --color-oscuro: #33313b; /* Gris oscuro */
+    --color-texto: #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+    scroll-behavior: smooth;
+    overflow-x: hidden; /* Evita scroll horizontal al mover el menú */
+}header {
+    background-color: var(--color-secundario);
+    padding: 20px 5%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.btn-menu {
+    background-color: transparent;
+    border: 2px solid var(--color-primario);
+    color: var(--color-primario);
+    padding: 8px 15px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-menu:hover {
+    background-color: var(--color-primario);
+    color: #fff;
+}.sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px; /* Oculto por defecto fuera de la pantalla */
+    width: 280px;
+    height: 100vh;
+    background-color: var(--color-oscuro);
+    color: white;
+    padding: 30px 20px;
+    z-index: 1000;
+    transition: left 0.4s ease;
+    box-shadow: 2px 0 15px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar.activo {
+    left: 0; /* Aparece en pantalla al añadir la clase activo */
+}
+
+.sidebar h2 {
+    color: var(--color-primario);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-size: 20px;
+}
+
+.btn-cerrar {
+    background: none;
+    border: none;
+    color: rgb(0, 0, 0);
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    align-self: flex-end;
+    margin-bottom: 10px;
+}
+
+.btn-cerrar:hover {
+    color: var(--color-primario);
+}
+
+.menu-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.menu-links li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.menu-links li a:hover {
+    color: var(--color-primario);
+}
+
+/* Fondo oscuro (Overlay) */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease;
+}
+
+.overlay.activo {
+    opacity: 1;
+    visibility: visible;
+}
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.titulo-principal {
+    color: var(--color-oscuro);
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 32px;
+}
+bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    grid-auto-rows: minmax(180px, auto);
+}
+
+.tarjeta {
+    background: var(--color-tarjeta);
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 1, 6, 0.3);
+    border-top: 5px solid var(--color-secundario);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hover Effects */
+.tarjeta:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(106, 89, 40, 0.6);
+    border-color: var(--color-primario);
+}
+
+/* Distribución del Grid (Bento Box Spans) */
+.caja-grande {
+    grid-column: span 2;
+}
+
+.caja-alta {
+    grid-row: span 2;
+    text-align: center;
+    background: rgba(88, 75, 193, 0.6);
+}
+
+.caja-larga {
+    grid-column: span 2;
+}
+
+/* Elementos internos */
+.foto-perfil {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid var(--color-secundario);
+}
+
+.habilidad-titulo {
+    color: var(--color-oscuro);
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.lema {
+    font-size: 20px;
+    font-weight: bold;
+    font-style: italic;
+    color: var(--color-secundario);
+}
+
+/* Barra de experiencia */
+.barra-experiencia-fondo {
+    height: 15px;
+    background-color: #000000;
+    border-radius: 10px;
+    margin-top: 15px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+.barra-experiencia-progreso {
+    height: 100%;
+    width: 85%;
+    background-color: var(--color-secundario);
+    transition: background-color 0.3s ease;
+}
+
+.tarjeta:hover .barra-experiencia-progreso {
+    background-color: var(--color-primario);
+}footer {
+    background: var(--color-oscuro);
+    color: rgb(8, 5, 5);
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Baja los elementos si la pantalla es muy pequeña */
+    gap: 30px;
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--color-primario);
+}
+@media (max-width: 768px) {
+    /* El Grid complejo pasa a ser de 1 sola columna en celular */
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reseteamos los span para evitar problemas */
+    .caja-grande, .caja-alta, .caja-larga {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}/* Configuración del contenedor principal */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* 6 columnas para máxima flexibilidad */
+    gap: 15px;
+    grid-auto-rows: 180px; /* Altura fija para que no se estire */
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Los 2 cuadros de arriba: cada uno ocupa 3 columnas (3 + 3 = 6) */
+.caja-arriba {
+    grid-column: span 3;
+    background: var(--color-tarjeta);
+    color: white;
+    padding: 20px;
+}
+
+/* Los 3 cuadros de abajo: cada uno ocupa 2 columnas (2 + 2 + 2 = 6) */
+.caja-abajo {
+    grid-column: span 2;
+    background: var(--color-tarjeta);
+    color: white;
+    padding: 15px;
+    font-size: 0.9rem; /* Un poco más pequeño para que quepa bien */
+}
+
+/* Ajuste de la foto para que no rompa el diseño pequeño */
+.foto-perfil {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+}
+
+/* Reducir márgenes generales para que quepa en pantalla */
+main {
+    margin: 20px auto;
+}
+
+.titulo-principal {
+    margin-bottom: 20px;
+    font-size: 26px;
+}/* Estilo general para el texto dentro de las tarjetas */
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente */
+    align-items: center;     /* Centra horizontalmente */
+    text-align: center;      /* Alinea el texto al centro */
+    padding: 20px;
+    color: #000000;          /* Texto blanco para que resalte en el azul */
+}
+
+.habilidad-titulo {
+    font-size: 1.2rem;       /* Tamaño equilibrado */
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--color-primario); /* Títulos en blanco hueso/dorado */
+    line-height: 1.2;
+}
+
+.tarjeta p {
+    font-size: 0.95rem;      /* Un poco más pequeño para descripciones */
+    line-height: 1.4;
+    color: rgba(3, 2, 2, 0.9); /* Blanco con ligera transparencia */
+}/* Estilo general para el texto dentro de las tarjetas */
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente */
+    align-items: center;     /* Centra horizontalmente */
+    text-align: center;      /* Alinea el texto al centro */
+    padding: 20px;
+    color: #000000;          /* Texto blanco para que resalte en el azul */
+}
+
+.habilidad-titulo {
+    font-size: 1.2rem;       /* Tamaño equilibrado */
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--color-primario); /* Títulos en blanco hueso/dorado */
+    line-height: 1.2;
+}
+
+.tarjeta p {
+    font-size: 0.95rem;      /* Un poco más pequeño para descripciones */
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.9); /* Blanco con ligera transparencia */
+}.tarjeta {
+    /* ... tus otros estilos ... */
+    overflow: hidden;         /* Corta cualquier cosa que intente salir */
+    word-wrap: break-word;    /* Rompe palabras largas si es necesario */
+    hyphens: auto;            /* Añade guiones si una palabra no cabe */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tarjeta p {
+    margin: 0;
+    padding: 0 5px;           /* Un poco de aire a los lados del texto */
+    overflow-y: auto;         /* Si el texto es GIGANTE, crea un mini scroll interno en vez de romperse */
+    max-height: 100%;         /* No deja que el párrafo sea más alto que la tarjeta */
+}
